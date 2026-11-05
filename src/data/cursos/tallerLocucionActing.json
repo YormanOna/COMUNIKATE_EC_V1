@@ -1,0 +1,76 @@
+{
+  "titulo": "LOCUCIÓN COMERCIAL Y ACTING",
+  "categoria": "COMUNICACIÓN",
+  "tipo": "Taller",
+  "presentacion": "Formación integral en locución, interpretación y expresión escénica.\nUn programa diseñado para personas que desean descubrir, desarrollar y explotar su potencial vocal, adquiriendo herramientas técnicas y artísticas que les permitan desenvolverse con seguridad, naturalidad y profesionalismo frente a un micrófono, una cámara o un escenario.\nLa formación combina técnicas de entrenamiento vocal, expresión oral, interpretación, lenguaje corporal y actuación, mediante una metodología dinámica, práctica y participativa.",
+  "objetivoGeneral": "Desarrollar las habilidades vocales, comunicativas e interpretativas de los participantes mediante técnicas especializadas de locución, entrenamiento vocal y expresión artística, potenciando su seguridad, creatividad y capacidad para transmitir mensajes con impacto.",
+  "modulos": [
+    {
+      "titulo": "MÓDULO 1. ANATOMÍA Y ENTRENAMIENTO",
+      "temas": [
+        "Técnicas de respiración diafragmática.",
+        "Relajación y calentamiento vocal.",
+        "Ejercicios de vocalización.",
+        "Articulación y pronunciación.",
+        "Proyección y colocación de la voz."
+      ]
+    },
+    {
+      "titulo": "MÓDULO 2. LOCUCIÓN Y EXPRESIÓN ORAL",
+      "temas": [
+        "Técnicas de locución comercial.",
+        "Dominio de la dicción y fluidez verbal.",
+        "Modulación, entonación y ritmo.",
+        "Manejo de pausas y énfasis.",
+        "Interpretación de textos publicitarios.",
+        "Intención comunicativa y transmisión de emociones.",
+        "Lectura interpretativa y manejo de guiones."
+      ]
+    },
+    {
+      "titulo": "MÓDULO 3. ACTING E INTERPRETACIÓN DE VOZ",
+      "temas": [
+        "Introducción a la actuación de voz.",
+        "Construcción de personajes vocales.",
+        "Interpretación de emociones.",
+        "Manejo de diferentes intenciones y estilos.",
+        "Lectura e interpretación de libretos.",
+        "Ejercicios de radio teatro.",
+        "Creatividad y versatilidad interpretativa."
+      ]
+    },
+    {
+      "titulo": "MÓDULO 4. EXPRESIÓN CORPORAL Y LENGUAJE NO VERBAL",
+      "temas": [
+        "Comunicación verbal y no verbal.",
+        "Postura y presencia escénica.",
+        "Gestualidad y expresión corporal.",
+        "Manejo de movimientos frente a una audiencia.",
+        "Seguridad y naturalidad al comunicar.",
+        "Relación entre expresión corporal y expresión vocal."
+      ]
+    },
+    {
+      "titulo": "MÓDULO 5. ACTUACIÓN FRENTE A CÁMARA",
+      "temas": [
+        "Seguridad y desenvolvimiento frente a cámara.",
+        "Expresión facial y corporal.",
+        "Interpretación de mensajes comerciales.",
+        "Presentación y comunicación ante cámaras.",
+        "Ejercicios prácticos de actuación y presentación."
+      ]
+    }
+  ],
+  "fichaTecnica": {
+    "modalidades": {
+      "presencial": ["Quito", "Guayaquil"],
+      "virtual": "Vía Zoom (Clases en vivo)"
+    },
+    "metodoEducativo": "Técnico - Práctico",
+    "duracion": "6 horas reloj",
+    "requisitos": "Ninguno",
+    "certificado": "Participación",
+    "dirigidoA": "Todo público",
+    "instructores": "Docentes activos en medios y comunicación"
+  }
+}

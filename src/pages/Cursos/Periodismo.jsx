@@ -9,6 +9,7 @@ import imgRRPP from "../../img/Cursos/Periodismo/Imagenes_Cursos/CURSOS_CUATRO.p
 import imgMedia from "../../img/Cursos/Periodismo/Imagenes_Cursos/CURSOS_CINCO.png";
 import imgPresentador from "../../img/Cursos/Periodismo/Imagenes_Cursos/CURSOS_SEIS.png";
 import imgPequenosOradores from "../../img/Cursos/Periodismo/Imagenes_Cursos/CURSOS_SIETE.webp";
+import imgTallerLocucion from "../../img/Cursos/Periodismo/Imagenes_Cursos/CURSO_OCHO.webp";
 
 export function Periodismo() {
   const [unavailableCourse, setUnavailableCourse] = useState("");
@@ -26,6 +27,16 @@ export function Periodismo() {
       title: "Pequeños Oradores",
       duration: "16 horas",
       level: "5 a 11 años"
+    },
+    { 
+      href: "/cursos/comunicacion/taller-locucion-comercial-acting", 
+      img: imgTallerLocucion, 
+      title: "Taller de Locución Comercial y Acting",
+      duration: "6 horas",
+      level: "Todo público",
+      isTaller: true,
+      badgeText: "Taller",
+      badgeIcon: "fas fa-star"
     },
     { 
       href: "/cursos/comunicacion/periodismo-deportivo", 
@@ -82,7 +93,7 @@ export function Periodismo() {
           <a 
             key={index}
             href={curso.href} 
-            className="periodismo-card"
+            className={`periodismo-card ${curso.isTaller ? "periodismo-card--taller" : ""}`}
             onClick={(event) => {
               if (curso.title === "Relaciones Públicas") {
                 event.preventDefault();
@@ -93,8 +104,8 @@ export function Periodismo() {
           >
             <div className="periodismo-image-wrapper">
               <img src={curso.img} alt={curso.title} />
-              <div className="periodismo-badge">
-                <i className="fas fa-certificate"></i> Certificado
+              <div className={`periodismo-badge ${curso.isTaller ? "periodismo-badge--taller" : ""}`}>
+                <i className={curso.badgeIcon || "fas fa-certificate"}></i> {curso.badgeText || "Certificado"}
               </div>
             </div>
             <div className="periodismo-overlay">
