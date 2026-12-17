@@ -1,6 +1,6 @@
-/* Contenedor global */
+/* Contenedor global - Paleta Editorial Blanco · Negro · Naranja */
 .cursos-container {
-  background: linear-gradient(to bottom, #f9fafb 0%, #ffffff 100%);
+  background: #fafafa;
   min-height: 100vh;
   overflow-x: hidden;
   width: 100%;
@@ -10,61 +10,77 @@
 /* Hero Section */
 .cursos-hero {
   text-align: center;
-  padding: 40px 20px 60px;
-  max-width: 900px;
+  padding: clamp(6.75rem, 11vw, 8.25rem) 1.25rem clamp(2rem, 4vw, 3rem);
+  max-width: 860px;
   margin: 0 auto;
 }
 
-/* Título principal */
 .cursos-header {
-  color: #111827;
-  font-size: 3.5rem;
+  position: relative;
+  display: inline-block;
+  color: #111111;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
   font-weight: 900;
   font-family: 'Montserrat', sans-serif;
-  margin-bottom: 15px;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
-  background: linear-gradient(135deg, #FF6600, #ff8533);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.75rem;
+}
+
+.cursos-header::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff6600, #ff8a3d);
 }
 
 .cursos-subtitle {
-  color: #6b7280;
-  font-size: 1.2rem;
-  font-family: 'Montserrat', sans-serif;
+  color: #4b5563;
+  font-size: clamp(0.98rem, 1.8vw, 1.15rem);
+  font-family: 'Poppins', sans-serif;
   font-weight: 400;
-  margin-bottom: 0;
+  line-height: 1.55;
+  margin: 0;
 }
 
-/* Grid de tarjetas */
+/* Grid de 4 tarjetas de categoría */
 .cursospage {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 40px;
-  max-width: 1300px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.85rem);
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 0 20px 60px;
+  padding: 0 clamp(1rem, 3vw, 2rem) clamp(3rem, 6vw, 4.5rem);
   width: 100%;
   box-sizing: border-box;
 }
 
-/* Tarjeta */
+/* Tarjeta de categoría */
 .cursos-card {
   position: relative;
-  overflow: hidden;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid rgba(17, 17, 17, 0.1);
   border-radius: 20px;
-  height: 450px;
-  background-color: #e5e7eb;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  height: 370px;
+  overflow: hidden;
+  background-color: #111111;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
   cursor: pointer;
-  transform: translateY(30px);
+  text-align: left;
+  transform: translateY(20px);
   opacity: 0;
-  animation: fadeSlideUp 0.8s forwards;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: fadeSlideUp 0.65s ease forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-/* Animación de entrada */
 @keyframes fadeSlideUp {
   to {
     opacity: 1;
@@ -72,348 +88,211 @@
   }
 }
 
-/* Hover */
 .cursos-card:hover {
-  transform: translateY(-12px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(255, 102, 0, 0.25);
+  transform: translateY(-6px);
+  border-color: rgba(255, 102, 0, 0.7);
+  box-shadow: 0 22px 42px rgba(255, 102, 0, 0.18);
 }
 
-/* Imagen */
+.cursos-card:focus-visible {
+  outline: 3px solid #ff6600;
+  outline-offset: 4px;
+}
+
 .cursos-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.6s ease, filter 0.4s ease;
-  filter: brightness(0.9);
+  transition: transform 0.55s ease, filter 0.35s ease;
+  filter: brightness(0.88);
 }
 
-/* Hover efecto zoom en imagen */
 .cursos-card:hover .cursos-image {
-  transform: scale(1.15);
-  filter: brightness(0.6);
+  transform: scale(1.07);
+  filter: brightness(0.72);
 }
 
-/* Overlay */
+/* Overlay oscuro cinematográfico (sin rojo, azul ni verde) */
 .cursos-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(255,102,0,0.8));
+  inset: 0;
   display: flex;
   align-items: flex-end;
-  justify-content: center;
-  padding: 40px;
-  transition: all 0.4s ease;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0.1) 0%,
+    rgba(10, 10, 10, 0.45) 45%,
+    rgba(10, 10, 10, 0.92) 100%
+  );
+  transition: background 0.3s ease;
 }
 
 .cursos-card:hover .cursos-overlay {
-  align-items: center;
-  background: linear-gradient(135deg, rgba(0,0,0,0.85), rgba(255,102,0,0.95));
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0.2) 0%,
+    rgba(10, 10, 10, 0.58) 45%,
+    rgba(10, 10, 10, 0.96) 100%
+  );
 }
 
-/* Contenido */
 .cursos-content {
-  text-align: center;
   width: 100%;
-  transform: translateY(20px);
-  transition: transform 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #ffffff;
 }
 
-.cursos-card:hover .cursos-content {
-  transform: translateY(0);
-}
-
-/* Icono */
+/* Insignia de ícono naranja */
 .cursos-icon {
-  font-size: 3.5rem;
-  color: white;
-  margin-bottom: 20px;
-  opacity: 0;
-  transform: scale(0.5) rotate(-10deg);
-  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 0.9rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ff6600, #ff8a3d);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(255, 102, 0, 0.35);
+  transition: transform 0.3s ease;
+}
+
+.cursos-icon svg {
+  width: 28px;
+  height: 28px;
 }
 
 .cursos-card:hover .cursos-icon {
-  opacity: 1;
-  transform: scale(1) rotate(0deg);
+  transform: scale(1.06);
 }
 
-/* Texto */
 .cursos-title {
+  margin: 0 0 0.45rem;
   color: #ffffff;
-  font-size: 2rem;
-  text-transform: uppercase;
   font-family: 'Montserrat', sans-serif;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.15;
 }
 
 .cursos-description {
-  color: rgba(255, 255, 255, 0.95);
-  font-size: 1rem;
-  line-height: 1.6;
-  margin-bottom: 20px;
-  font-family: 'Montserrat', sans-serif;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: all 0.4s ease 0.1s;
+  margin: 0 0 1.15rem;
+  color: rgba(255, 255, 255, 0.86);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.48;
+  max-width: 95%;
 }
 
-.cursos-card:hover .cursos-description {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Footer de la card */
 .cursos-footer {
+  width: 100%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding-top: 15px;
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
-  opacity: 0;
-  transform: translateY(10px);
-  transition: all 0.4s ease 0.2s;
-}
-
-.cursos-card:hover .cursos-footer {
-  opacity: 1;
-  transform: translateY(0);
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .cursos-count {
-  color: white;
-  font-size: 0.95rem;
-  font-weight: 600;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
 }
 
 .cursos-cta {
-  color: white;
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.2);
-  padding: 8px 16px;
-  border-radius: 20px;
-  transition: all 0.3s ease;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: #ff6600;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .cursos-card:hover .cursos-cta {
-  background: rgba(255, 255, 255, 0.3);
-  gap: 12px;
+  background: #ff7f2a;
+  transform: translateX(3px);
 }
 
-/* Responsive */
-@media (max-width: 1024px) {
-  .cursospage {
-    gap: 30px;
-  }
-
+/* Tablet */
+@media (max-width: 960px) {
   .cursos-card {
-    height: 400px;
-  }
-
-  .cursos-header {
-    font-size: 2.8rem;
+    height: 330px;
   }
 }
 
+/* Móvil: 1 columna limpia y legible sin depender de hover */
 @media (max-width: 768px) {
+  .cursos-hero {
+    padding: 6rem 1rem 1.75rem;
+  }
+
   .cursospage {
     grid-template-columns: 1fr;
-    gap: 25px;
-    padding: 0 15px 40px;
-    max-width: 100%;
-  }
-
-  .cursos-hero {
-    padding: 30px 15px 50px;
-  }
-
-  .cursos-header {
-    font-size: 2.5rem;
-  }
-
-  .cursos-subtitle {
-    font-size: 1.1rem;
+    gap: 1rem;
+    padding: 0 1rem 2.75rem;
   }
 
   .cursos-card {
-    height: 380px;
-    margin: 0;
-  }
-
-  .cursos-title {
-    font-size: 1.8rem;
-  }
-
-  .cursos-icon {
-    font-size: 3rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .cursos-hero {
-    padding: 25px 10px 35px;
-  }
-
-  .cursos-header {
-    font-size: 1.8rem;
-  }
-
-  .cursos-subtitle {
-    font-size: 0.95rem;
-  }
-
-  .cursospage {
-    padding: 0 10px 30px;
-    gap: 20px;
-  }
-
-  .cursos-card {
-    height: 320px;
-  }
-
-  .cursos-title {
-    font-size: 1.4rem;
-    letter-spacing: 1px;
-  }
-
-  .cursos-description {
-    font-size: 0.85rem;
-    line-height: 1.5;
-  }
-
-  .cursos-icon {
-    font-size: 2.2rem;
-  }
-
-  .cursos-overlay {
-    padding: 20px 15px;
-  }
-
-  .cursos-count,
-  .cursos-cta {
-    font-size: 0.8rem;
-  }
-
-  .cursos-footer {
-    flex-direction: column;
-    gap: 10px;
-    align-items: flex-start;
-  }
-}
-
-/* Ajustes de accesibilidad y experiencia táctil */
-.cursos-card {
-  border: 0;
-  padding: 0;
-  text-align: inherit;
-  color: inherit;
-}
-
-.cursos-card:focus-visible {
-  outline: 3px solid #ff8533;
-  outline-offset: 4px;
-}
-
-.cursos-card .cursos-icon,
-.cursos-card .cursos-description,
-.cursos-card .cursos-footer {
-  opacity: 1;
-  transform: none;
-}
-
-.cursos-card .cursos-content {
-  transform: none;
-}
-
-.cursos-overlay {
-  background: linear-gradient(180deg, rgba(0, 0, 0, .12) 15%, rgba(0, 0, 0, .86) 100%) !important;
-}
-
-.cursos-content {
-  max-width: 540px;
-}
-
-.cursos-sections-loading {
-  min-height: 160px;
-  display: grid;
-  place-items: center;
-  color: #6b7280;
-  font-family: 'Montserrat', sans-serif;
-}
-
-@media (max-width: 768px) {
-  .cursos-hero {
-    padding: 28px 18px 34px;
-  }
-
-  .cursos-header {
-    font-size: clamp(2rem, 8vw, 2.7rem);
-    line-height: 1.1;
-  }
-
-  .cursos-subtitle {
-    font-size: .98rem;
-    line-height: 1.5;
-  }
-
-  .cursospage {
-    gap: 18px;
-    padding-inline: 14px;
-  }
-
-  .cursos-card {
-    height: clamp(330px, 78vw, 390px);
+    height: 295px;
     border-radius: 16px;
   }
 
-  .cursos-overlay {
-    align-items: flex-end;
-    padding: 24px 18px;
+  .cursos-card:hover {
+    transform: none;
   }
 
   .cursos-icon {
-    margin-bottom: 12px;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 0.65rem;
+    border-radius: 12px;
   }
 
-  .cursos-title {
-    font-size: clamp(1.25rem, 6vw, 1.7rem);
-    line-height: 1.15;
-    margin-bottom: 10px;
+  .cursos-icon svg {
+    width: 23px;
+    height: 23px;
   }
 
   .cursos-description {
-    font-size: .88rem;
-    line-height: 1.45;
-    margin-bottom: 14px;
+    font-size: 0.86rem;
+    margin-bottom: 0.9rem;
+    max-width: 100%;
   }
 
   .cursos-footer {
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
+    padding-top: 0.7rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .cursos-card {
+    height: 275px;
   }
 
   .cursos-count,
   .cursos-cta {
-    font-size: .78rem;
-  }
-
-  .cursos-cta {
-    padding: 7px 11px;
+    font-size: 0.76rem;
+    padding: 0.38rem 0.75rem;
   }
 }
 
@@ -421,11 +300,11 @@
   .cursos-card,
   .cursos-image,
   .cursos-overlay,
-  .cursos-content,
-  .cursos-description,
-  .cursos-footer {
+  .cursos-icon,
+  .cursos-cta {
     animation: none;
     transition: none;
+    opacity: 1;
+    transform: none;
   }
 }
-

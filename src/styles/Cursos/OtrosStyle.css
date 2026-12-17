@@ -2,7 +2,7 @@
 
 .otros-container {
   width: 100%;
-  background: linear-gradient(135deg, #22c55e 0%, #4ade80 100%);
+  background: #0e0e0e;
   padding: 60px 20px;
   position: relative;
 }
@@ -33,7 +33,7 @@
 }
 
 .otros-title-wrapper i {
-  color: white;
+  color: #ff6600;
   font-size: 2rem;
   animation: pulse 2s ease-in-out infinite;
 }
@@ -130,7 +130,7 @@
   position: absolute;
   top: 15px;
   right: 15px;
-  background: linear-gradient(135deg, #22c55e, #4ade80);
+  background: linear-gradient(135deg, #ff6600, #ff8533);
   color: white;
   padding: 8px 15px;
   border-radius: 20px;
@@ -154,7 +154,7 @@
 }
 
 .otros-card:hover .otros-overlay {
-  background: linear-gradient(to top, rgba(34,197,94,0.95) 0%, rgba(34,197,94,0.85) 100%);
+  background: linear-gradient(to top, rgba(255,102,0,0.95) 0%, rgba(255,102,0,0.85) 100%);
 }
 
 .otros-course-title {

@@ -2,7 +2,7 @@
 
 .audiovisual-container {
   width: 100%;
-  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  background: #f6f6f4;
   padding: 60px 20px;
   position: relative;
 }
@@ -33,7 +33,7 @@
 }
 
 .audiovisual-title-wrapper i {
-  color: white;
+  color: #ff6600;
   font-size: 2rem;
   animation: pulse 2s ease-in-out infinite;
 }
@@ -50,18 +50,17 @@
 .audiovisual-header h1,
 
 .audiovisual-header h2 {
-  color: white;
+  color: #111111;
   font-size: 3rem;
   margin: 0;
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 3px;
-  text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
 }
 
 .audiovisual-description {
-  color: rgba(255, 255, 255, 0.95);
+  color: #4b5563;
   font-size: 1.2rem;
   font-family: 'Montserrat', sans-serif;
   margin: 0;
@@ -126,7 +125,7 @@
   position: absolute;
   top: 15px;
   right: 15px;
-  background: linear-gradient(135deg, #dc2626, #ef4444);
+  background: linear-gradient(135deg, #ff6600, #ff8533);
   color: white;
   padding: 8px 15px;
   border-radius: 20px;
@@ -150,7 +149,7 @@
 }
 
 .audiovisual-card:hover .audiovisual-overlay {
-  background: linear-gradient(to top, rgba(220,38,38,0.95) 0%, rgba(220,38,38,0.85) 100%);
+  background: linear-gradient(to top, rgba(255,102,0,0.95) 0%, rgba(255,102,0,0.85) 100%);
 }
 
 .audiovisual-course-title {

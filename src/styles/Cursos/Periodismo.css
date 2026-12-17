@@ -5,7 +5,8 @@
 ************************************************************/
 .periodismo-container {
   width: 100%;
-  background: linear-gradient(135deg, #ff5e00 0%, #ff8533 100%);
+  background: #ffffff;
+  border-top: 1px solid #ecece8;
   padding: 60px 20px;
   position: relative;
 }
@@ -39,7 +40,7 @@ Header de la sección
 }
 
 .periodismo-title-wrapper i {
-  color: white;
+  color: #ff6600;
   font-size: 2rem;
   animation: pulse 2s ease-in-out infinite;
 }
@@ -56,18 +57,17 @@ Header de la sección
 .periodismo-header h1,
 
 .periodismo-header h2 {
-  color: white;
+  color: #111111;
   font-size: 3rem;
   margin: 0;
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 3px;
-  text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
 }
 
 .periodismo-description {
-  color: rgba(255, 255, 255, 0.95);
+  color: #4b5563;
   font-size: 1.2rem;
   font-family: 'Montserrat', sans-serif;
   margin: 0;

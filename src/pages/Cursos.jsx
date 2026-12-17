@@ -27,7 +27,6 @@ export function Cursos() {
       description: 'Domina el arte de la comunicación profesional y conviértete en un experto en medios.',
       count: 6,
       icon: 'periodismo',
-      gradient: 'linear-gradient(135deg, rgba(0,0,0,0.7), rgba(255,102,0,0.8))'
     },
     {
       id: 'audiovisual',
@@ -36,7 +35,6 @@ export function Cursos() {
       description: 'Crea contenido visual impactante con técnicas profesionales de producción.',
       count: 4,
       icon: 'audiovisual',
-      gradient: 'linear-gradient(135deg, rgba(0,0,0,0.7), rgba(220,38,38,0.8))'
     },
     {
       id: 'socialMedia',
@@ -45,7 +43,6 @@ export function Cursos() {
       description: 'Conquista las redes sociales y aprende estrategias de marketing digital efectivas.',
       count: 1,
       icon: 'socialMedia',
-      gradient: 'linear-gradient(135deg, rgba(0,0,0,0.7), rgba(59,130,246,0.8))'
     },
     {
       id: 'otros',
@@ -54,7 +51,6 @@ export function Cursos() {
       description: 'Amplía tus habilidades con cursos especializados en ventas, compras y formación.',
       count: 3,
       icon: 'otros',
-      gradient: 'linear-gradient(135deg, rgba(0,0,0,0.7), rgba(34,197,94,0.8))'
     }
   ], []);
 
@@ -108,7 +104,7 @@ export function Cursos() {
                 fetchPriority={index === 0 ? "high" : undefined} 
                 decoding="async" 
               />
-              <div className="cursos-overlay" style={{ background: curso.gradient }}>
+              <div className="cursos-overlay">
                 <div className="cursos-content">
                   <div className="cursos-icon" aria-hidden="true">
                     {React.createElement(categoryIcons[curso.icon], { size: 42, strokeWidth: 1.8 })}
