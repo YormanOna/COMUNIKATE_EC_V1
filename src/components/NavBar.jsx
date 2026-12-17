@@ -9,9 +9,14 @@ export function NavigationMenu() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { pathname } = useLocation();
   const isCourseDetail = pathname.startsWith("/cursos/");
-  const transparentPage = ["/", "/nosotros", "/cursos"].includes(pathname);
-  const navPageClass = isCourseDetail ? "detail-menu" : transparentPage ? (pathname === "/cursos" ? "courses-menu" : "light-menu") : "";
-  const currentLogo = !isScrolled && (transparentPage || isCourseDetail) ? LogoWhite : Logo;
+  const isContactPage = pathname === "/contacto";
+  const transparentPage = ["/", "/nosotros", "/cursos", "/contacto"].includes(pathname);
+  const navPageClass = isCourseDetail
+    ? "detail-menu"
+    : transparentPage
+      ? (pathname === "/cursos" || isContactPage ? "courses-menu" : "light-menu")
+      : "";
+  const currentLogo = !isScrolled && ((transparentPage && !isContactPage) || isCourseDetail) ? LogoWhite : Logo;
 
   useEffect(() => {
     const handleScroll = () => {
