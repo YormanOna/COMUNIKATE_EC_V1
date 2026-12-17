@@ -47,7 +47,9 @@
   }
 }
 
-.socialmedia-header h1 {
+.socialmedia-header h1,
+
+.socialmedia-header h2 {
   color: white;
   font-size: 3rem;
   margin: 0;
@@ -205,7 +207,8 @@
 }
 
 @media (max-width: 992px) {
-  .socialmedia-header h1 {
+  .socialmedia-header h1,
+  .socialmedia-header h2 {
     font-size: 2.5rem;
   }
   .socialmedia-description {
@@ -217,7 +220,8 @@
   .socialmedia-container {
     padding: 40px 15px;
   }
-  .socialmedia-header h1 {
+  .socialmedia-header h1,
+  .socialmedia-header h2 {
     font-size: 2rem;
   }
   .socialmedia-title-wrapper i {
@@ -232,7 +236,8 @@
   .socialmedia-container {
     padding: 30px 10px;
   }
-  .socialmedia-header h1 {
+  .socialmedia-header h1,
+  .socialmedia-header h2 {
     font-size: 1.8rem;
   }
   .socialmedia-card {

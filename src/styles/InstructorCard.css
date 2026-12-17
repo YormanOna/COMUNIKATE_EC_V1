@@ -211,6 +211,7 @@
     padding: 12px 40px;
     border-radius: 25px;
     cursor: pointer;
+    font-family: 'Poppins', sans-serif;
     font-weight: bold;
     font-size: 0.85rem;
     opacity: 0;

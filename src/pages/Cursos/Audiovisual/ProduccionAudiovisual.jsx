@@ -9,7 +9,6 @@ import { Footer } from '../../../components/footer';
 
 export function ProduccionAudiovisual() {
   useEffect(() => {
-    document.title = "Curso de Producción Audiovisual y Creación de Contenido con IA | Comunikate Ecuador";
     window.scrollTo(0, 0);
   }, []);
 
@@ -18,7 +17,7 @@ export function ProduccionAudiovisual() {
       <NavigationMenu />
 
       <div className="SectionTilteBlack">
-        <h1>Audiovisual</h1>
+        <h2>Audiovisual</h2>
       </div>
 
       <div className="SectionTitleOrange">
@@ -66,7 +65,7 @@ export function ProduccionAudiovisual() {
 
         {/* Sidebar Fijo con Imagen y Ficha Técnica Actualizada */}
         <aside className="imagen-info-content" aria-label="Ficha técnica del curso">
-          <img src={IMAGENAudiovisual} alt="Curso de Producción Audiovisual y Creación de Contenido con IA en Comunikate" />
+          <img src={IMAGENAudiovisual} alt="Curso de Producción Audiovisual y Creación de Contenido con IA en Comunikate" fetchPriority="high" decoding="async" />
           <div className="info-overlay">
 
             <div>

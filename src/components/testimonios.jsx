@@ -1,179 +1,407 @@
-import React, { useState, useEffect, useRef } from 'react';
-import YouTube from 'react-youtube';
+import React, { useState, useEffect, useRef, useMemo, useCallback, memo } from 'react';
 import PropTypes from 'prop-types';
 import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
+import testimonialsData from '../data/testimonials.json';
 import '../styles/testimonios.css';
 
-export function TestimonialsSlider() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
-  const sectionRef = useRef(null);
+const TestimonialVideoCard = memo(function TestimonialVideoCard({
+  item,
+  index,
+  total,
+  sectionVisible,
+  trackRef,
+  isPlaying,
+  onPlayRequest,
+  onPauseNotice,
+  registerVideo,
+}) {
+  const cardRef = useRef(null);
   const videoRef = useRef(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const [isReady, setIsReady] = useState(false);
 
-  const testimonials = [
-    { id: 1, name: "NIETO", role: "Estudiante de Oratoria y Locución", videoUrl: "https://youtube.com/shorts/kMkQf8ILhFI" },
-    { id: 2, name: "JHOMAIRA", role: "Estudiante de Producción Audiovisual", videoUrl: "https://youtube.com/shorts/0sHXdNwM51Q" },
-    { id: 3, name: "AYLIN", role: "Estudiante de Oratoria y Locución", videoUrl: "https://youtube.com/shorts/KBa8tT8GeJE" },
-    { id: 4, name: "JESSICA", role:"Estudiante de Oratoria y Locución", videoUrl: "https://youtube.com/shorts/vweyNazUdGA" },
-    { id: 5, name: "Alumno Sta.Domingo", role:"Estudiante de Oratoria y Locución", videoUrl: "https://youtube.com/shorts/79jV_hVdt48" },
-    { id: 6, name: "Alexandra", role:"Estudiante de Oratoria y Locución", videoUrl: "https://youtube.com/shorts/Z6xXq7ihuC8" },
-    { id: 7, name: "MAOLI", role:"Estudiante de Oratoria y Locución", videoUrl: "https://youtube.com/shorts/jMMRFPzNEME" },
-    { id: 8, name: "Alumna Sta.Domingo", role:"Estudiante de Oratoria y Locución", videoUrl: "https://youtube.com/shorts/KWRkImeEr-Y" },
-    { id: 9, name: "Alumna Sta.Domingo", role:"Estudiante de Oratoria y Locución", videoUrl: "https://youtube.com/shorts/w1xlXY5DnaM" },
-  ];
-
-  // Pausar el único reproductor montado cuando el slider sale de viewport.
+  // Cargar metadatos (primer frame) solo cuando la sección está cerca Y la tarjeta entra al carrusel
   useEffect(() => {
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting && videoRef.current?.internalPlayer) {
-          videoRef.current.internalPlayer.pauseVideo().catch(() => {});
+    if (!sectionVisible || shouldLoad || typeof window === 'undefined') {
+      return undefined;
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      setShouldLoad(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true);
+          observer.disconnect();
         }
-      });
-    }, { root: null, threshold: 0.2 });
-
-    if (sectionRef.current) obs.observe(sectionRef.current);
-    return () => obs.disconnect();
-  }, []);
-
-  const changeSlide = (dir) => {
-    setActiveIndex(i =>
-      dir === 'next'
-        ? (i + 1) % testimonials.length
-        : (i - 1 + testimonials.length) % testimonials.length
+      },
+      {
+        root: trackRef.current || null,
+        rootMargin: '0px 180px 0px 180px',
+        threshold: 0.05,
+      }
     );
+
+    if (cardRef.current) observer.observe(cardRef.current);
+    return () => observer.disconnect();
+  }, [sectionVisible, shouldLoad, trackRef]);
+
+  useEffect(() => {
+    registerVideo(item.id, videoRef.current);
+    return () => registerVideo(item.id, null);
+  }, [item.id, registerVideo, shouldLoad]);
+
+  const handlePlayClick = () => {
+    if (!shouldLoad) setShouldLoad(true);
+    onPlayRequest(item.id);
+    const videoEl = videoRef.current;
+    if (videoEl) {
+      videoEl.play().catch(() => {});
+    }
   };
 
-  const goTo = (i) => {
-    setIsVideoLoaded(false);
-    setActiveIndex(i);
-  };
-  const changeSlideAndReset = (dir) => {
-    setIsVideoLoaded(false);
-    changeSlide(dir);
-  };
-  const handleTouchStart = (event) => { event.currentTarget.dataset.touchStart = event.touches[0].clientX; };
-  const handleTouchEnd = (event) => {
-    const distance = event.changedTouches[0].clientX - Number(event.currentTarget.dataset.touchStart);
-    if (Math.abs(distance) > 50) changeSlideAndReset(distance < 0 ? 'next' : 'prev');
-  };
+  const labelNumber = String(index + 1).padStart(2, '0');
+  const displayName = item.name?.trim();
+  const displayCourse = item.course?.trim();
 
   return (
-    <div className="section-testimonials" ref={sectionRef}>
-      <div className="header-testimonials">
-        <h2 className="title-testimonials">TESTIMONIOS</h2>
+    <article
+      ref={cardRef}
+      className={`tt-card ${isPlaying ? 'is-playing' : ''}`}
+      aria-label={displayName ? `Testimonio de ${displayName}` : `Testimonio ${index + 1} de ${total}`}
+    >
+      <div className="tt-video-frame">
+        {!isReady && (
+          <div className="tt-skeleton" aria-hidden="true">
+            <span className="tt-skeleton-pulse" />
+          </div>
+        )}
+
+        <video
+          ref={videoRef}
+          className={`tt-video ${isReady ? 'is-loaded' : ''}`}
+          src={shouldLoad ? `${item.video}#t=0.1` : undefined}
+          preload="metadata"
+          playsInline
+          controls={isPlaying}
+          controlsList="nodownload"
+          onLoadedData={() => setIsReady(true)}
+          onPlay={() => onPlayRequest(item.id)}
+          onEnded={() => onPauseNotice(item.id)}
+        />
+
+        {!isPlaying && (
+          <button
+            type="button"
+            className="tt-play-overlay"
+            onClick={handlePlayClick}
+            aria-label={
+              displayName
+                ? `Reproducir testimonio de ${displayName}`
+                : `Reproducir testimonio ${index + 1}`
+            }
+          >
+            <span className="tt-play-circle" aria-hidden="true">
+              <Play size={28} fill="currentColor" strokeWidth={0} />
+            </span>
+          </button>
+        )}
       </div>
 
-      <div className="container-testimonials">
+      <div className="tt-card-footer">
+        <div className="tt-card-meta">
+          <span className="tt-card-index">
+            {labelNumber} / {String(total).padStart(2, '0')}
+          </span>
+          {displayName ? (
+            <>
+              <h3 className="tt-card-name">{displayName}</h3>
+              {displayCourse && <p className="tt-card-course">{displayCourse}</p>}
+            </>
+          ) : (
+            <p className="tt-card-handle">Comunikate Academy</p>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+});
+
+TestimonialVideoCard.propTypes = {
+  item: PropTypes.shape({
+    id: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
+    video: PropTypes.string.isRequired,
+    name: PropTypes.string,
+    course: PropTypes.string,
+  }).isRequired,
+  index: PropTypes.number.isRequired,
+  total: PropTypes.number.isRequired,
+  sectionVisible: PropTypes.bool.isRequired,
+  trackRef: PropTypes.shape({ current: PropTypes.any }).isRequired,
+  isPlaying: PropTypes.bool.isRequired,
+  onPlayRequest: PropTypes.func.isRequired,
+  onPauseNotice: PropTypes.func.isRequired,
+  registerVideo: PropTypes.func.isRequired,
+};
+
+export function TestimonialsSlider() {
+  const sectionRef = useRef(null);
+  const trackRef = useRef(null);
+  const videosMapRef = useRef(new Map());
+  const rafIdRef = useRef(null);
+
+  const [sectionVisible, setSectionVisible] = useState(false);
+  const [playingId, setPlayingId] = useState(null);
+  const [selectedCourse, setSelectedCourse] = useState('Todos');
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(true);
+
+  const courses = useMemo(() => {
+    const unique = Array.from(
+      new Set(testimonialsData.map((t) => t.course?.trim()).filter(Boolean))
+    );
+    return unique.length > 1 ? ['Todos', ...unique] : [];
+  }, []);
+
+  const filteredTestimonials = useMemo(() => {
+    if (selectedCourse === 'Todos') return testimonialsData;
+    return testimonialsData.filter((t) => t.course?.trim() === selectedCourse);
+  }, [selectedCourse]);
+
+  const registerVideo = useCallback((id, node) => {
+    if (node) {
+      videosMapRef.current.set(id, node);
+    } else {
+      videosMapRef.current.delete(id);
+    }
+  }, []);
+
+  const pauseAllExcept = useCallback((exceptId = null) => {
+    videosMapRef.current.forEach((videoEl, id) => {
+      if (id !== exceptId && videoEl && !videoEl.paused) {
+        videoEl.pause();
+      }
+    });
+  }, []);
+
+  const handlePlayRequest = useCallback(
+    (id) => {
+      pauseAllExcept(id);
+      setPlayingId(id);
+    },
+    [pauseAllExcept]
+  );
+
+  const handlePauseNotice = useCallback((id) => {
+    setPlayingId((prev) => (prev === id ? null : prev));
+  }, []);
+
+  // Activar carga lazy solo al acercarse a la sección y pausar al salir
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+      setSectionVisible(true);
+      return undefined;
+    }
+
+    const loadObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setSectionVisible(true);
+          loadObserver.disconnect();
+        }
+      },
+      { rootMargin: '250px 0px' }
+    );
+
+    const pauseObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            pauseAllExcept(null);
+            setPlayingId(null);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      loadObserver.observe(sectionRef.current);
+      pauseObserver.observe(sectionRef.current);
+    }
+
+    return () => {
+      loadObserver.disconnect();
+      pauseObserver.disconnect();
+    };
+  }, [pauseAllExcept]);
+
+  const measureScrollState = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const { scrollLeft, scrollWidth, clientWidth } = track;
+    const nextPrev = scrollLeft > 8;
+    const nextNext = scrollLeft + clientWidth < scrollWidth - 8;
+
+    setCanScrollPrev((prev) => (prev === nextPrev ? prev : nextPrev));
+    setCanScrollNext((prev) => (prev === nextNext ? prev : nextNext));
+
+    const firstCard = track.querySelector('.tt-card');
+    if (firstCard) {
+      const step = firstCard.offsetWidth + 20;
+      if (step > 0) {
+        const idx = Math.max(0, Math.min(Math.round(scrollLeft / step), filteredTestimonials.length - 1));
+        setActiveIndex((prev) => (prev === idx ? prev : idx));
+      }
+    }
+  }, [filteredTestimonials.length]);
+
+  const handleTrackScroll = useCallback(() => {
+    if (rafIdRef.current !== null || typeof window === 'undefined') return;
+    rafIdRef.current = window.requestAnimationFrame(() => {
+      rafIdRef.current = null;
+      measureScrollState();
+    });
+  }, [measureScrollState]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    measureScrollState();
+    window.addEventListener('resize', handleTrackScroll, { passive: true });
+    return () => {
+      window.removeEventListener('resize', handleTrackScroll);
+      if (rafIdRef.current !== null) {
+        window.cancelAnimationFrame(rafIdRef.current);
+      }
+    };
+  }, [measureScrollState, handleTrackScroll]);
+
+  const scrollToCard = useCallback((index) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const cards = track.querySelectorAll('.tt-card');
+    const target = cards[index];
+    if (target) {
+      track.scrollTo({
+        left: target.offsetLeft - track.offsetLeft,
+        behavior: 'smooth',
+      });
+    }
+  }, []);
+
+  const handleStep = useCallback((direction) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const firstCard = track.querySelector('.tt-card');
+    const cardWidth = firstCard ? firstCard.offsetWidth + 20 : 312;
+    const visibleCount = Math.max(1, Math.floor(track.clientWidth / cardWidth));
+    const delta = direction === 'next' ? visibleCount * cardWidth : -visibleCount * cardWidth;
+
+    track.scrollBy({ left: delta, behavior: 'smooth' });
+  }, []);
+
+  const handleFilterChange = useCallback(
+    (course) => {
+      pauseAllExcept(null);
+      setPlayingId(null);
+      setSelectedCourse(course);
+      setActiveIndex(0);
+      if (trackRef.current) {
+        trackRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+      }
+    },
+    [pauseAllExcept]
+  );
+
+  return (
+    <section className="tt-section" ref={sectionRef} aria-label="Testimonios de estudiantes">
+      <div className="tt-header">
+        <h2 className="tt-title">TESTIMONIOS</h2>
+      </div>
+
+      {courses.length > 0 && (
+        <div className="tt-filters" role="tablist" aria-label="Filtrar testimonios por curso">
+          {courses.map((course) => (
+            <button
+              key={course}
+              type="button"
+              role="tab"
+              aria-selected={selectedCourse === course}
+              className={`tt-filter-btn ${selectedCourse === course ? 'is-active' : ''}`}
+              onClick={() => handleFilterChange(course)}
+            >
+              {course}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="tt-carousel-shell">
         <button
-          className="button-nav-testimonials prev-testimonials"
-          onClick={() => changeSlideAndReset('prev')}
-          aria-label="Testimonio anterior"
+          type="button"
+          className="tt-nav-btn tt-nav-prev"
+          onClick={() => handleStep('prev')}
+          disabled={!canScrollPrev}
+          aria-label="Testimonios anteriores"
         >
-          <ChevronLeft size={28} strokeWidth={2.5} aria-hidden="true" />
+          <ChevronLeft size={26} strokeWidth={2.5} aria-hidden="true" />
         </button>
 
-        <div className="slider-testimonials" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-          {testimonials.map((t, idx) => (
-            <div
-              key={t.id}
-              className={
-                `card-testimonials ` +
-                (idx === activeIndex ? 'active-testimonials ' : '') +
-                (idx === (activeIndex - 1 + testimonials.length) % testimonials.length
-                  ? 'prev-slide-testimonials '
-                  : '') +
-                (idx === (activeIndex + 1) % testimonials.length
-                  ? 'next-slide-testimonials'
-                  : '')
-              }
-            >
-              <div className="wrapper-video-testimonials">
-                  {idx === activeIndex && (isVideoLoaded ? <YouTubeVideo videoUrl={t.videoUrl} ref={videoRef} /> : <VideoPlaceholder videoUrl={t.videoUrl} onPlay={() => setIsVideoLoaded(true)} />)}
-              </div>
-              <div className="info-testimonials">
-                <h3 className="name-testimonials">{t.name}</h3>
-                <p className="role-testimonials">{t.role}</p>
-                <p className="counter-testimonials">{idx + 1} de {testimonials.length}</p>
-              </div>
-            </div>
+        <div
+          className="tt-track"
+          ref={trackRef}
+          onScroll={handleTrackScroll}
+          tabIndex={0}
+          aria-label="Carrusel de testimonios en video"
+        >
+          {filteredTestimonials.map((item, idx) => (
+            <TestimonialVideoCard
+              key={item.id}
+              item={item}
+              index={idx}
+              total={filteredTestimonials.length}
+              sectionVisible={sectionVisible}
+              trackRef={trackRef}
+              isPlaying={playingId === item.id}
+              onPlayRequest={handlePlayRequest}
+              onPauseNotice={handlePauseNotice}
+              registerVideo={registerVideo}
+            />
           ))}
         </div>
 
         <button
-          className="button-nav-testimonials next-testimonials"
-          onClick={() => changeSlideAndReset('next')}
-          aria-label="Siguiente testimonio"
+          type="button"
+          className="tt-nav-btn tt-nav-next"
+          onClick={() => handleStep('next')}
+          disabled={!canScrollNext}
+          aria-label="Siguientes testimonios"
         >
-          <ChevronRight size={28} strokeWidth={2.5} aria-hidden="true" />
+          <ChevronRight size={26} strokeWidth={2.5} aria-hidden="true" />
         </button>
       </div>
 
-      <div className="container-dots-testimonials">
-        {testimonials.map((_, i) => (
-          <button
-            key={i}
-            className={`dot-testimonials ${i === activeIndex ? 'active-dot-testimonials' : ''}`}
-            onClick={() => goTo(i)}
-            aria-label={`Go to testimonial ${i + 1}`}
-          />
-        ))}
+      <div className="tt-controls-bottom">
+        <div className="tt-dots" role="tablist" aria-label="Indicadores de testimonio">
+          {filteredTestimonials.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`tt-dot ${idx === activeIndex ? 'is-active' : ''}`}
+              onClick={() => scrollToCard(idx)}
+              aria-label={`Ir al testimonio ${idx + 1}`}
+              aria-current={idx === activeIndex ? 'true' : undefined}
+            />
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
-
-const YouTubeVideo = React.forwardRef(({ videoUrl }, ref) => {
-  const extractId = url => {
-    try { return new URL(url).pathname.split('/').pop(); }
-    catch { return null; }
-  };
-  const id = extractId(videoUrl);
-  if (!id) return <div>Error: URL inválida</div>;
-
-  const opts = {
-    height: '480',
-    width: '270',
-    playerVars: {
-      autoplay: 0,
-      controls: 1,
-      modestbranding: 1,
-      rel: 0,
-      loop: 1,
-      playlist: id,
-      enablejsapi: 1,
-      playsinline: 1
-    }
-  };
-
-  return (
-    <YouTube
-      videoId={id}
-      opts={opts}
-      className="video-testimonials"
-      ref={ref}
-      onStateChange={e => {
-        if (e.data === YouTube.PlayerState.ENDED) {
-          e.target.seekTo(0);
-        }
-      }}
-    />
-  );
-});
-
-function VideoPlaceholder({ videoUrl, onPlay }) {
-  const id = videoUrl.split('/').pop();
-  return <button className="video-placeholder-testimonials" type="button" onClick={onPlay} aria-label="Reproducir testimonio">
-    <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
-    <span className="play-button-testimonials" aria-hidden="true"><Play size={25} fill="currentColor" strokeWidth={0} /></span>
-  </button>;
-}
-
-YouTubeVideo.displayName = 'YouTubeVideo';
-YouTubeVideo.propTypes = {
-  videoUrl: PropTypes.string.isRequired,
-  onReady: PropTypes.func,
-};
-VideoPlaceholder.propTypes = { videoUrl: PropTypes.string.isRequired, onPlay: PropTypes.func.isRequired };
 
 export default TestimonialsSlider;

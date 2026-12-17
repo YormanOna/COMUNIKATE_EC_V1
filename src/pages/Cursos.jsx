@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useCallback, useEffect, useMemo } from "react";
+import React, { useCallback, useEffect, useMemo } from "react";
 import '../styles/Cursos/cursos_style.css';
 // Importa las imágenes (ajusta las rutas según tu estructura de archivos)
 import ImgAudiovisual from "../img/Cursos/AUDIOVISUAL.webp";
@@ -9,22 +9,17 @@ import { NavigationMenu } from "../components/NavBar";
 import { Footer } from "../components/footer";
 import { useLocation } from "react-router-dom";
 import { ArrowRight, BookOpen, GraduationCap, Hash, Mic, Video } from "lucide-react";
-
-const Periodismo = lazy(() => import("./Cursos/Periodismo.jsx").then(({ Periodismo: Component }) => ({ default: Component })));
-const Audiovisual = lazy(() => import("./Cursos/Audiovisual.jsx").then(({ Audiovisual: Component }) => ({ default: Component })));
-const Otros = lazy(() => import("./Cursos/Otros.jsx").then(({ Otros: Component }) => ({ default: Component })));
-const SocialMedia = lazy(() => import("./Cursos/SocialMedia.jsx").then(({ SocialMedia: Component }) => ({ default: Component })));
+import { Periodismo } from "./Cursos/Periodismo.jsx";
+import { SocialMedia } from "./Cursos/SocialMedia.jsx";
+import { Audiovisual } from "./Cursos/Audiovisual.jsx";
+import { Otros } from "./Cursos/Otros.jsx";
 
 const categoryIcons = { periodismo: Mic, audiovisual: Video, socialMedia: Hash, otros: GraduationCap };
 
 export function Cursos() {
   const location = useLocation();
   
-  useEffect(() => {
-    document.title = "Cursos de Comunicación | Comunikate Ecuador";
-  }, []);
-  
-  const cursosData = useMemo(() => [
+    const cursosData = useMemo(() => [
     {
       id: 'periodismo',
       title: 'Comunicación',
@@ -103,7 +98,16 @@ export function Cursos() {
               aria-label={`Ver cursos de ${curso.title}`}
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <img src={curso.image} alt="" className="cursos-image" width="640" height="450" />
+              <img 
+                src={curso.image} 
+                alt="" 
+                className="cursos-image" 
+                width="640" 
+                height="450" 
+                loading={index === 0 ? "eager" : "lazy"} 
+                fetchPriority={index === 0 ? "high" : undefined} 
+                decoding="async" 
+              />
               <div className="cursos-overlay" style={{ background: curso.gradient }}>
                 <div className="cursos-content">
                   <div className="cursos-icon" aria-hidden="true">
@@ -126,12 +130,10 @@ export function Cursos() {
         </div>
 
         {/* Secciones de cursos */}
-        <Suspense fallback={<div className="cursos-sections-loading" aria-label="Cargando cursos">Cargando cursos…</div>}>
-          <Periodismo />
-          <SocialMedia />
-          <Audiovisual />
-          <Otros />
-        </Suspense>
+        <Periodismo />
+        <SocialMedia />
+        <Audiovisual />
+        <Otros />
         <Footer />
     </div>
   );

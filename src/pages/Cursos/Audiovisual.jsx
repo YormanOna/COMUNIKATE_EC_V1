@@ -45,7 +45,7 @@ export function Audiovisual() {
       <div className="audiovisual-header">
         <div className="audiovisual-title-wrapper">
           <i className="fas fa-video"></i>
-          <h1>AUDIOVISUAL</h1>
+          <h2>AUDIOVISUAL</h2>
           <i className="fas fa-video"></i>
         </div>
         <p className="audiovisual-description">Domina el arte de la producción visual y crea contenido profesional</p>
@@ -61,7 +61,7 @@ export function Audiovisual() {
             style={{ animationDelay: `${index * 0.1}s` }}
           >
             <div className="audiovisual-image-wrapper">
-              <img src={curso.img} alt={curso.title} />
+              <img src={curso.img} alt={curso.title} loading="lazy" decoding="async" />
               <div className="audiovisual-badge">
                 <i className="fas fa-certificate"></i> Certificado
               </div>

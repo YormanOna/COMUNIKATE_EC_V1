@@ -39,7 +39,7 @@ export function Otros() {
       <div className="otros-header">
         <div className="otros-title-wrapper">
           <i className="fas fa-graduation-cap"></i>
-          <h1>OTROS CURSOS</h1>
+          <h2>OTROS CURSOS</h2>
           <i className="fas fa-graduation-cap"></i>
         </div>
         <p className="otros-description">Amplía tus habilidades con cursos especializados de desarrollo profesional</p>
@@ -59,7 +59,7 @@ export function Otros() {
             style={{ animationDelay: `${index * 0.1}s` }}
           >
             <div className="otros-image-wrapper">
-              <img src={curso.img} alt={curso.title} />
+              <img src={curso.img} alt={curso.title} loading="lazy" decoding="async" />
               <div className="otros-badge">
                 <i className="fas fa-certificate"></i> Certificado
               </div>

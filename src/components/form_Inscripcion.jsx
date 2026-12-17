@@ -80,7 +80,7 @@ export function FormInscripcion() {
   const renderError = (name) => touched[name] && errors[name] ? <p id={`${name}-error`} className="error-message-form" role="alert">{errors[name]}</p> : null;
 
   return <div className="container-form">
-    <h2 className="title-form">Ingresa tus datos para recibir información del curso y del proceso de matriculación.</h2>
+    <h1 className="title-form">Ingresa tus datos para recibir información del curso y del proceso de matriculación.</h1>
     <form className="registration-form" onSubmit={handleSubmit} noValidate>
       <div className="form-section-heading">Información personal</div>
       <div className="input-group-form input-group-wide"><label className="label-form" htmlFor="nombres">Nombres y apellidos</label><div className="name-inputs-form"><div className="field-wrapper-form"><input id="nombres" type="text" placeholder="Nombres" className="input-form" {...fieldProps("nombres")} />{renderError("nombres")}</div><div className="field-wrapper-form"><input id="apellidos" type="text" placeholder="Apellidos" className="input-form" {...fieldProps("apellidos")} />{renderError("apellidos")}</div></div></div>

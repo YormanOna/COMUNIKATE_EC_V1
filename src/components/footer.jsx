@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="footer-container">
       <div className="footer-content">
         <div className="footer-logo">
-          <img src={Logo} alt="Comunikate Logo" />
+          <img src={Logo} alt="Comunikate Logo" loading="lazy" decoding="async" />
         </div>
         <p className="footer-copyright">
           Todos los derechos reservados por Comunikate Academy &reg; {new Date().getFullYear()}.

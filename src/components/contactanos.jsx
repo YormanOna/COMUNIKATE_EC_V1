@@ -3,7 +3,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Link } from 'react-router-dom';
 import { faFacebook, faInstagram, faTiktok, faLinkedin } from '@fortawesome/free-brands-svg-icons';
 import { faLocationDot, faPhone, faEnvelope } from '@fortawesome/free-solid-svg-icons';
-import '../styles/contact.css'
+import branches from '../data/branches.json';
+import '../styles/contact.css';
 export function ContactComponent () {
   return (
     <div className="contact-outer-container">
@@ -14,23 +15,31 @@ export function ContactComponent () {
         
         <div className="contact-content">
           <div className="contact-info">
-            <div className="contact-item">
+            <div className="contact-item contact-hq-item">
               <FontAwesomeIcon icon={faLocationDot} className="contact-icon" />
               <div className="contact-text">
                 <strong>Matriz Quito:</strong>
                 <p>Av. Luis Saá y Sodiro, Edificio Daniel Cadena - 9no piso </p>
                 <p>Oficina 901 (Sector parque La Alameda)</p>
               </div>
-              <div className="contact-text">
+            </div>
+
+            <div className="contact-item contact-branches-item">
+              <div className="contact-branches-header">
+                <FontAwesomeIcon icon={faLocationDot} className="contact-icon" />
                 <strong>Sucursales</strong>
-                <ul className='sucursales-list'>
-                  <li>Guayaquil</li>
-                  <li>Cuenca</li>
-                  <li>Santo Domingo de los Tsáchilas</li>
-                  <li>Manta</li>
-                  <li>Ambato</li>
-                </ul>
-                </div>
+              </div>
+              <div className="sucursales-grid">
+                {branches.map((branch) => (
+                  <div
+                    key={branch.id}
+                    className={`sucursal-card ${!branch.address ? 'sucursal-card--compact' : ''}`}
+                  >
+                    <span className="sucursal-city">{branch.city}</span>
+                    {branch.address && <p className="sucursal-address">{branch.address}</p>}
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div className="contact-item">

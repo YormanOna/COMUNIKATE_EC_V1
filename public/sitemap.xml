@@ -74,6 +74,20 @@
     <priority>0.7</priority>
   </url>
   
+  <url>
+    <loc>https://comunikate.academy/cursos/comunicacion/pequenos-oradores</loc>
+    <lastmod>2026-09-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <url>
+    <loc>https://comunikate.academy/cursos/comunicacion/taller-locucion-comercial-acting</loc>
+    <lastmod>2026-09-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
   <!-- Cursos de Social Media -->
   <url>
     <loc>https://comunikate.academy/cursos/social-media/marketing-digital</loc>

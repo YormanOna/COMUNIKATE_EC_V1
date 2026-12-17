@@ -8,7 +8,6 @@ import cursoData from '../../../data/cursos/pequenosOradores.json';
 
 export function PequenosOradores() {
   useEffect(() => {
-    document.title = "Curso de Pequeños Oradores | Comunikate Ecuador";
     window.scrollTo(0, 0);
   }, []);
 
@@ -17,7 +16,7 @@ export function PequenosOradores() {
       <NavigationMenu />
 
       <div className="SectionTilteBlack">
-        <h1>{cursoData.categoria}</h1>
+        <h2>{cursoData.categoria}</h2>
       </div>
 
       <div className="SectionTitleOrange">
@@ -53,7 +52,7 @@ export function PequenosOradores() {
 
         {/* Sidebar con Imagen y Ficha Técnica */}
         <aside className="imagen-info-content" aria-label="Ficha técnica del curso">
-          <img src={IMAGENPequenosOradores} alt="Curso Pequeños Oradores en Comunikate" />
+          <img src={IMAGENPequenosOradores} alt="Curso Pequeños Oradores en Comunikate" fetchPriority="high" decoding="async" />
           <div className="info-overlay">
 
             <div>

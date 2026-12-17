@@ -57,10 +57,67 @@
   box-shadow: 0 6px 18px rgba(0, 0, 0, .05);
 }
 
-.contact-item:first-child {
+.contact-item.contact-hq-item {
+  display: flex;
+  align-items: flex-start;
+}
+
+.contact-item.contact-branches-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.85rem;
+}
+
+.contact-branches-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-branches-header strong {
+  color: #171717;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.sucursales-grid {
   display: grid;
-  grid-template-columns: auto minmax(0, 1.35fr) minmax(150px, .85fr);
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.sucursal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid #ecece8;
+  border-left: 3px solid #FF6B00;
+  background: #fafaf8;
+}
+
+.sucursal-card--compact {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  padding: 0.55rem 0.85rem;
+}
+
+.sucursal-city {
+  color: #171717;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.sucursal-card .sucursal-address {
+  margin: 0;
+  color: #444;
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .contact-icon {
@@ -97,12 +154,12 @@
   padding-left: 1.1rem;
 }
 
-.contact-item:not(:first-child) {
+.contact-item:not(.contact-hq-item):not(.contact-branches-item) {
   align-items: center;
   min-height: 3.2rem;
 }
 
-.contact-item:not(:first-child) p {
+.contact-item:not(.contact-hq-item):not(.contact-branches-item) p {
   font-size: 1rem;
   font-weight: 700;
   color: #252525;
@@ -152,6 +209,7 @@
   padding: 12px 30px;
   border: none;
   border-radius: 25px;
+  font-family: 'Poppins', sans-serif;
   font-weight: bold;
   cursor: pointer;
   transition: background-color 0.3s ease;
@@ -243,17 +301,6 @@
     gap: 10px;
   }
 
-  .contact-item:first-child {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .contact-item:first-child .contact-text:last-child {
-    grid-column: 2;
-    margin-top: .35rem;
-    padding-top: .7rem;
-    border-top: 1px solid #eeeeeb;
-  }
-
   .map-container {
     min-height: 300px;
   }
@@ -291,6 +338,14 @@
   .contact-text p,
   .contact-item p {
     font-size: 0.85rem;
+  }
+
+  .sucursales-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sucursal-card .sucursal-address {
+    font-size: 0.82rem;
   }
 
   .consult-button {

@@ -1,17 +1,14 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import "../styles/PageContac.css"; 
 import { NavigationMenu } from "../components/NavBar";
 import { Footer } from "../components/footer"; 
 import { FaFacebookF, FaInstagram, FaTiktok, FaLinkedinIn } from "react-icons/fa";
 import emailjs from "emailjs-com";
 import swal from 'sweetalert';
+import branches from "../data/branches.json";
 
 export function PageContac() {
-  useEffect(() => {
-    document.title = "Contáctanos | Comunikate Ecuador";
-  }, []);
-  
-  const [formData, setFormData] = useState({
+    const [formData, setFormData] = useState({
     nombre: "",
     email: "",
     celular: "",
@@ -153,13 +150,19 @@ export function PageContac() {
 
           <div className="pageContac-branches">
             <h2 className="branches-title">Sucursales</h2>
-            <ul>
-              <li>Guayaquil</li>
-              <li>Cuenca</li>
-              <li>Santo Domingo de los Tsáchilas</li>
-              <li>Manta</li>
-              <li>Ambato</li>
-            </ul>
+            <div className="pageContac-branches-grid">
+              {branches.map((branch) => (
+                <div
+                  key={branch.id}
+                  className={`pageContac-branch-card ${!branch.address ? 'pageContac-branch-card--compact' : ''}`}
+                >
+                  <strong className="pageContac-branch-city">{branch.city}</strong>
+                  {branch.address && (
+                    <p className="pageContac-branch-address">{branch.address}</p>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
           <div className="pageContac-social">
             <a href="https://www.facebook.com/share/1EmVXMnZfz/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebookF className="social-icon" /></a>

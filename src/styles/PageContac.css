@@ -140,6 +140,7 @@
   color: #fff;
   border: none;
   padding: 12px 30px;
+  font-family: 'Poppins', sans-serif;
   font-size: 1rem;
   font-weight: bold;
   border-radius: 25px;
@@ -362,20 +363,36 @@
   color: #252525;
   font-size: 1.25rem;
 }
-.pageContac-branches ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
+.pageContac-branches-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
-.pageContac-branches li {
+.pageContac-branch-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 13px;
+  border-left: 3px solid #f56600;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.72);
+  text-align: left;
+}
+.pageContac-branch-card--compact {
+  grid-column: 1 / -1;
+  padding: 9px 13px;
+}
+.pageContac-branch-city {
+  color: #252525;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.pageContac-branch-address {
   margin: 0;
-  padding: 7px 11px;
-  border: 1px solid rgba(245,102,0,.28);
-  border-radius: 999px;
-  background: rgba(255,255,255,.55);
   color: #4b5563;
-  font-size: .88rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
 }
 .pageContac-social,
 .pageContac-handle {
@@ -395,6 +412,6 @@
 @media (max-width: 700px) {
   .pageContac-left { text-align: center; }
   .pageContac-info p { text-align: left; }
-  .pageContac-branches ul { justify-content: center; }
+  .pageContac-branches-grid { grid-template-columns: 1fr; }
   .pageContac-social { justify-content: center; }
 }

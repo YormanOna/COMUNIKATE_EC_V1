@@ -1,14 +1,10 @@
-import React, { useEffect } from "react";
+import React from "react";
 import IMAGENDeportiva from '../../../img/Cursos/Audiovisual/PODCAST.webp';
 import {NavigationMenu} from '../../../components/NavBar';
 import { CourseBackButton } from '../../../components/CourseBackButton';
 
 export function CreacionDePodcast(){
-    useEffect(() => {
-        document.title = "Curso de Creación de Podcast | Comunikate Ecuador";
-    }, []);
-    
-    return(
+        return(
         <div>
             <NavigationMenu/>
                         <br />
@@ -16,7 +12,7 @@ export function CreacionDePodcast(){
                         <br />
                         <br />
             <div className="SectionTilteBlack">
-                <h1>AUDIOVISUAL</h1>
+                <h2>AUDIOVISUAL</h2>
             </div>
             <div className="SectionTitleOrange">
                 <h1>CREACIÓN DE PODCAST</h1>
@@ -53,7 +49,7 @@ export function CreacionDePodcast(){
                     <br/>
                 </div>
                 <div className="imagen-info-content">
-                    <img src={IMAGENDeportiva } alt="Imagen Oratoria" />
+                    <img src={IMAGENDeportiva } alt="Mujer grabando un podcast con micrófono" fetchPriority="high" decoding="async" />
                     <div className="info-overlay">
                         <p><strong>MODALIDAD </strong><br />Presencial - virtual</p>
                         <p><strong>MÉTODO EDUCATIVO</strong><br />Técnico - Práctico</p>

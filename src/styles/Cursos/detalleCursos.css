@@ -84,7 +84,9 @@
 .SectionTilteBlack { background: #171717; color: #fff; }
 .SectionTitleOrange { background: #f56600; color: #fff; }
 .SectionTilteBlack h1,
-.SectionTitleOrange h1 {
+.SectionTilteBlack h2,
+.SectionTitleOrange h1,
+.SectionTitleOrange h2 {
   margin: 0;
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(1.35rem, 4vw, 2.8rem);

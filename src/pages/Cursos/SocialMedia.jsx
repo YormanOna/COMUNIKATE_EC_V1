@@ -19,7 +19,7 @@ export function SocialMedia() {
       <div className="socialmedia-header">
         <div className="socialmedia-title-wrapper">
           <i className="fas fa-hashtag"></i>
-          <h1>SOCIAL MEDIA</h1>
+          <h2>SOCIAL MEDIA</h2>
           <i className="fas fa-hashtag"></i>
         </div>
         <p className="socialmedia-description">Conquista las redes sociales y aprende estrategias de marketing digital efectivas</p>
@@ -35,7 +35,7 @@ export function SocialMedia() {
             style={{ animationDelay: `${index * 0.1}s` }}
           >
             <div className="socialmedia-image-wrapper">
-              <img src={curso.img} alt={curso.title} />
+              <img src={curso.img} alt={curso.title} loading="lazy" decoding="async" />
               <div className="socialmedia-badge">
                 <i className="fas fa-certificate"></i> Certificado
               </div>

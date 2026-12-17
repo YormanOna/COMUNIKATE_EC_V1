@@ -8,7 +8,6 @@ import tallerData from '../../../data/cursos/tallerLocucionActing.json';
 
 export function TallerLocucionActing() {
   useEffect(() => {
-    document.title = "Taller de Locución Comercial y Acting | Comunikate Ecuador";
     window.scrollTo(0, 0);
   }, []);
 
@@ -17,7 +16,7 @@ export function TallerLocucionActing() {
       <NavigationMenu />
 
       <div className="SectionTilteBlack">
-        <h1>{tallerData.categoria}</h1>
+        <h2>{tallerData.categoria}</h2>
       </div>
 
       <div className="SectionTitleOrange">
@@ -64,7 +63,7 @@ export function TallerLocucionActing() {
 
         {/* Sidebar con Imagen y Ficha Técnica */}
         <aside className="imagen-info-content" aria-label="Ficha técnica del taller">
-          <img src={IMAGENTallerLocucion} alt="Taller de Locución Comercial y Acting en Comunikate" />
+          <img src={IMAGENTallerLocucion} alt="Taller de Locución Comercial y Acting en Comunikate" fetchPriority="high" decoding="async" />
           <div className="info-overlay">
 
             <div>

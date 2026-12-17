@@ -1,17 +1,4 @@
-# robots.txt para Comunikate Academy
 User-agent: *
 Allow: /
 
-# Permitir acceso a secciones principales
-Allow: /cursos
-Allow: /nosotros
-Allow: /contacto
-Allow: /inscripciones
-
-# Bloquear archivos innecesarios
-Disallow: /src/
-Disallow: *.json$
-Disallow: *.map$
-
-# Sitemap
 Sitemap: https://comunikate.academy/sitemap.xml

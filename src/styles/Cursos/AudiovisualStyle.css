@@ -47,7 +47,9 @@
   }
 }
 
-.audiovisual-header h1 {
+.audiovisual-header h1,
+
+.audiovisual-header h2 {
   color: white;
   font-size: 3rem;
   margin: 0;
@@ -201,7 +203,8 @@
 }
 
 @media (max-width: 992px) {
-  .audiovisual-header h1 {
+  .audiovisual-header h1,
+  .audiovisual-header h2 {
     font-size: 2.5rem;
   }
   .audiovisual-description {
@@ -217,7 +220,8 @@
     grid-template-columns: 1fr;
     gap: 25px;
   }
-  .audiovisual-header h1 {
+  .audiovisual-header h1,
+  .audiovisual-header h2 {
     font-size: 2rem;
   }
   .audiovisual-title-wrapper i {
@@ -232,7 +236,8 @@
   .audiovisual-container {
     padding: 30px 10px;
   }
-  .audiovisual-header h1 {
+  .audiovisual-header h1,
+  .audiovisual-header h2 {
     font-size: 1.8rem;
   }
   .audiovisual-card {

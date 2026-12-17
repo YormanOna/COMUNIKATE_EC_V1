@@ -13,7 +13,6 @@ export function Nosotros() {
     const location = useLocation();
 
     useEffect(() => {
-        document.title = "Sobre Nosotros | Comunikate Ecuador";
         if (location.hash) {
             const element = document.querySelector(location.hash);
             if (element) element.scrollIntoView({ behavior: 'smooth' });

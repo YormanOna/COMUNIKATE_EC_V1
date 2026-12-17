@@ -30,7 +30,14 @@ export function ImageSlider() {
         <div className="content-container">
           {slides.map((slide, index) => (
             <div key={index} className={`slide-slider ${index === currentSlide ? 'active-slider' : ''}`}>
-              <img src={slide.image} alt={slide.title} className="slide-image-slider" loading={index === 0 ? 'eager' : 'lazy'} ref={index === 0 ? (node) => node?.setAttribute('fetchpriority', 'high') : undefined} decoding="async" />
+              <img 
+                src={slide.image} 
+                alt={slide.title} 
+                className="slide-image-slider" 
+                loading={index === 0 ? 'eager' : 'lazy'} 
+                fetchPriority={index === 0 ? 'high' : undefined} 
+                decoding="async" 
+              />
               <div className="content-wrapper-slider">
                 <h2 className="slide-title-slider">{index === currentSlide ? typedTitle : ''}</h2>
               </div>

@@ -100,7 +100,7 @@ export function NavigationMenu() {
 
       <div className="logo-wrapper-menu">
         <Link to="/">
-          <img src={currentLogo} alt="Comunikate Academy" className="logo-image-menu" />
+          <img src={currentLogo} alt="Comunikate Academy" className="logo-image-menu" decoding="async" />
         </Link>
       </div>
 

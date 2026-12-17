@@ -84,7 +84,7 @@ const InstructorCard = ({ instructor, index }) => {
               <div className="modal-left-column">
                   <div className="imagen-container-instructores">
                   <div className="imagen-wrapper-modal">
-                    <img src={instructor.imagen} alt={instructor.nombre} className="foto-instructores-modal" decoding="async" />
+                    <img src={instructor.imagen} alt={instructor.nombre} className="foto-instructores-modal" loading="lazy" decoding="async" />
                   </div>
                   <h3 className="nombre-instructores" id={`perfil-${index}`}>{instructor.titulo} {instructor.nombre}</h3>
                   </div>
@@ -147,7 +147,7 @@ export const InstructoresComponent = () => {
 
   return (
     <div className="container-instructores" id= "instructores">
-      <h1 className="titulo-instructores">INSTRUCTORES</h1>
+      <h2 className="titulo-instructores">INSTRUCTORES</h2>
       <p className="contador-instructores">Nuestro equipo: {instructores.length} profesionales</p>
       <div className="grid-instructores">
         {instructores.map((instructor, index) => (

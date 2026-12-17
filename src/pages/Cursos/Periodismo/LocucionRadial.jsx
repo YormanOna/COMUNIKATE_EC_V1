@@ -1,14 +1,10 @@
-import React, { useEffect } from "react";
+import React from "react";
 import IMAGENLocucion from '../../../img/Cursos/Periodismo/LOCUCIÓN_RADIAL.webp';
 import {NavigationMenu} from '../../../components/NavBar';
 import { CourseBackButton } from '../../../components/CourseBackButton';
 
 export function LocucionRadial(){
-    useEffect(() => {
-        document.title = "Curso de Locución Radial | Comunikate Ecuador";
-    }, []);
-    
-    return (
+        return (
         <div>
             <NavigationMenu/>
                         <br />
@@ -16,7 +12,7 @@ export function LocucionRadial(){
                         <br />
                         <br />
             <div className="SectionTilteBlack">
-                <h1>COMUNICACIÓN</h1>
+                <h2>COMUNICACIÓN</h2>
             </div>
             <div className="SectionTitleOrange">
                 <h1>LOCUCIÓN RADIAL</h1>
@@ -67,7 +63,7 @@ export function LocucionRadial(){
                     <br/>
                 </div>
                 <div className="imagen-info-content">
-                    <img src={IMAGENLocucion} alt="Imagen Oratoria" />
+                    <img src={IMAGENLocucion} alt="Locutora de radio con audífonos en cabina" fetchPriority="high" decoding="async" />
                     <div className="info-overlay">
                         <p><strong>MODALIDAD </strong><br />Presencial - virtual</p>
                         <p><strong>MÉTODO EDUCATIVO</strong><br />Técnico - Práctico</p>

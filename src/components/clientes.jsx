@@ -81,6 +81,8 @@ export function ClientLogos () {
                   src={client.imageUrl}
                   alt={`${client.name} logo`}
                   className="client-image"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>

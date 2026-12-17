@@ -81,7 +81,7 @@ export function Periodismo() {
       <div className="periodismo-header">
         <div className="periodismo-title-wrapper">
           <i className="fas fa-microphone-alt"></i>
-          <h1>Comunicación</h1>
+          <h2>Comunicación</h2>
           <i className="fas fa-microphone-alt"></i>
         </div>
         <p className="periodismo-description">Desarrolla tus habilidades en comunicación y medios profesionales</p>
@@ -103,7 +103,7 @@ export function Periodismo() {
             style={{ animationDelay: `${index * 0.1}s` }}
           >
             <div className="periodismo-image-wrapper">
-              <img src={curso.img} alt={curso.title} />
+              <img src={curso.img} alt={curso.title} loading="lazy" decoding="async" />
               <div className={`periodismo-badge ${curso.isTaller ? "periodismo-badge--taller" : ""}`}>
                 <i className={curso.badgeIcon || "fas fa-certificate"}></i> {curso.badgeText || "Certificado"}
               </div>

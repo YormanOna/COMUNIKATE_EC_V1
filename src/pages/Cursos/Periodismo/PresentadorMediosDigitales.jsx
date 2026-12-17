@@ -1,14 +1,10 @@
-import React, { useEffect } from "react";
+import React from "react";
 import IMAGENTvMedios from '../../../img/Cursos/Periodismo/PRESENTADOR_TV.webp';
 import {NavigationMenu} from '../../../components/NavBar';
 import { CourseBackButton } from '../../../components/CourseBackButton';
 
 export function PresentadorTvMediosDigitales(){
-    useEffect(() => {
-        document.title = "Curso de Presentador TV y Medios Digitales | Comunikate Ecuador";
-    }, []);
-    
-    return (
+        return (
         <div>
             <NavigationMenu/>
                         <br />
@@ -16,7 +12,7 @@ export function PresentadorTvMediosDigitales(){
                         <br />
                         <br />
             <div className="SectionTilteBlack">
-                <h1>COMUNICACIÓN</h1>
+                <h2>COMUNICACIÓN</h2>
             </div>
             <div className="SectionTitleOrange">
                 <h1>PRESENTADOR DE TV Y MEDIOS DIGITALES</h1>
@@ -74,7 +70,7 @@ export function PresentadorTvMediosDigitales(){
                     <br/>
                 </div>
                 <div className="imagen-info-content">
-                    <img src={IMAGENTvMedios} alt="Imagen Oratoria" />
+                    <img src={IMAGENTvMedios} alt="Presentadora de televisión con micrófono" fetchPriority="high" decoding="async" />
                     <div className="info-overlay">
                         <p><strong>MODALIDAD </strong><br />Presencial - virtual</p>
                         <p><strong>MÉTODO EDUCATIVO</strong><br />Técnico - Práctico</p>

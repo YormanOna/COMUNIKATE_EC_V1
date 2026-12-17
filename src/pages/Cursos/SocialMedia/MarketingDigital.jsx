@@ -1,14 +1,10 @@
-import React, { useEffect } from "react";
+import React from "react";
 import IMAGENDeportiva from '../../../img/Cursos/Periodismo/MARKETING_DIGITAL.webp';
 import {NavigationMenu} from '../../../components/NavBar';
 import { CourseBackButton } from '../../../components/CourseBackButton';
 
 export function MarketingDigital(){
-    useEffect(() => {
-        document.title = "Curso de Marketing Digital | Comunikate Ecuador";
-    }, []);
-    
-    return(
+        return(
         <div>
             <NavigationMenu/>
                         <br />
@@ -16,7 +12,7 @@ export function MarketingDigital(){
                         <br />
                         <br />
            <div className="SectionTilteBlack">
-                <h1>Social Media</h1>
+                <h2>Social Media</h2>
             </div>
             <div className="SectionTitleOrange">
                 <h1>MARKETING DIGITAL</h1>
@@ -80,7 +76,7 @@ export function MarketingDigital(){
                     <br/>
                 </div>
                 <div className="imagen-info-content">
-                    <img src={IMAGENDeportiva } alt="Imagen Oratoria" />
+                    <img src={IMAGENDeportiva } alt="Mujer trabajando en marketing digital frente a una laptop" fetchPriority="high" decoding="async" />
                     <div className="info-overlay">
                         <p><strong>MODALIDAD </strong><br />Presencial - virtual</p>
                         <p><strong>MÉTODO EDUCATIVO</strong><br />Técnico - Práctico</p>

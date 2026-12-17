@@ -1,14 +1,10 @@
-import React, { useEffect } from "react";
+import React from "react";
 import IMAGENDeportiva from '../../../img/Cursos/Audiovisual/LIVE.webp';
 import {NavigationMenu} from '../../../components/NavBar';
 import { CourseBackButton } from '../../../components/CourseBackButton';
 
 export function LiveStreaming(){
-    useEffect(() => {
-        document.title = "Curso de Live Streaming | Comunikate Ecuador";
-    }, []);
-    
-    return(
+        return(
         <div>
             <NavigationMenu/>
                         <br />
@@ -16,7 +12,7 @@ export function LiveStreaming(){
                         <br />
                         <br />
             <div className="SectionTilteBlack">
-                <h1>AUDIOVISUAL</h1>
+                <h2>AUDIOVISUAL</h2>
             </div>
             <div className="SectionTitleOrange">
                 <h1>LIVE STREAMING</h1>
@@ -67,7 +63,7 @@ export function LiveStreaming(){
                     <br/>
                 </div>
                 <div className="imagen-info-content">
-                    <img src={IMAGENDeportiva } alt="Imagen Oratoria" />
+                    <img src={IMAGENDeportiva } alt="Cámara en trípode para transmisión en vivo" fetchPriority="high" decoding="async" />
                     <div className="info-overlay">
                         <p><strong>MODALIDAD </strong><br />Presencial - virtual</p>
                         <p><strong>MÉTODO EDUCATIVO</strong><br />Técnico - Práctico</p>

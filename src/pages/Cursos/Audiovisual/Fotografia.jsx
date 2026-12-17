@@ -9,7 +9,6 @@ import { Footer } from '../../../components/footer';
 
 export function Fotografia() {
   useEffect(() => {
-    document.title = "Curso de Fotografía Profesional | Comunikate Ecuador";
     window.scrollTo(0, 0);
   }, []);
 
@@ -18,7 +17,7 @@ export function Fotografia() {
       <NavigationMenu />
 
       <div className="SectionTilteBlack">
-        <h1>AUDIOVISUAL</h1>
+        <h2>AUDIOVISUAL</h2>
       </div>
 
       <div className="SectionTitleOrange">
@@ -151,7 +150,7 @@ export function Fotografia() {
 
         {/* Sidebar Fijo con Imagen y Ficha Técnica Actualizada */}
         <aside className="imagen-info-content" aria-label="Ficha técnica del curso">
-          <img src={IMAGENFotografia} alt="Curso de Fotografía Profesional en Comunikate" />
+          <img src={IMAGENFotografia} alt="Curso de Fotografía Profesional en Comunikate" fetchPriority="high" decoding="async" />
           <div className="info-overlay">
 
             <div>

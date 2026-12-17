@@ -1,0 +1,27 @@
+[
+  {
+    "id": "guayaquil",
+    "city": "Guayaquil",
+    "address": "Centro Comercial Albán Borja, Puerta 2, Oficina 115"
+  },
+  {
+    "id": "cuenca",
+    "city": "Cuenca",
+    "address": "Selfie Coworking, Calle Bolivia y Chile, Sector Ex-CREA"
+  },
+  {
+    "id": "santo-domingo",
+    "city": "Santo Domingo de los Tsáchilas",
+    "address": "Av. Abraham Calazacón No. 3030 y La Carolina (Frente al Consejo de la Judicatura)"
+  },
+  {
+    "id": "manta",
+    "city": "Manta",
+    "address": "Avenida 2 y Avenida 3, centro de Manta, La Terraza Comercial"
+  },
+  {
+    "id": "ambato",
+    "city": "Ambato",
+    "address": ""
+  }
+]

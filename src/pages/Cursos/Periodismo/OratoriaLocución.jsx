@@ -9,7 +9,6 @@ import { Footer } from '../../../components/footer';
 
 export function OratoriaLocucion() {
   useEffect(() => {
-    document.title = "Curso de Oratoria y Locución Profesional | Comunikate Ecuador";
     window.scrollTo(0, 0);
   }, []);
 
@@ -18,7 +17,7 @@ export function OratoriaLocucion() {
       <NavigationMenu />
 
       <div className="SectionTilteBlack">
-        <h1>COMUNICACIÓN</h1>
+        <h2>COMUNICACIÓN</h2>
       </div>
 
       <div className="SectionTitleOrange">
@@ -136,7 +135,7 @@ export function OratoriaLocucion() {
 
         {/* Sidebar Fijo con Imagen y Ficha Técnica Actualizada */}
         <aside className="imagen-info-content" aria-label="Ficha técnica del curso">
-          <img src={IMAGENOratoria} alt="Curso de Oratoria y Locución Profesional en Comunikate" />
+          <img src={IMAGENOratoria} alt="Curso de Oratoria y Locución Profesional en Comunikate" fetchPriority="high" decoding="async" />
           <div className="info-overlay">
 
             <div>

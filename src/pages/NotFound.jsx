@@ -1,15 +1,11 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { NavigationMenu } from '../components/NavBar';
 import { Footer } from '../components/footer';
 import '../styles/NotFound.css';
 
 export function NotFound() {
-  useEffect(() => {
-    document.title = "404 - Página no encontrada | Comunikate Academy";
-  }, []);
-
-  return (
+    return (
     <div className="not-found-page">
       <NavigationMenu />
       <main className="not-found-content">
